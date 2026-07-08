@@ -23,6 +23,7 @@ export class GenerarNotificacionComponent {
   notificaciones: any[] = [];
   empresaId = '';
   empresaNombre = '';
+  iniciales = '';
 
   constructor(private cdr: ChangeDetectorRef, private router: Router) {
     const usuarioGuardado = sessionStorage.getItem('usuario');
@@ -30,6 +31,7 @@ export class GenerarNotificacionComponent {
       const usuario = JSON.parse(usuarioGuardado);
       this.empresaId = usuario.id || '';
       this.empresaNombre = usuario.nombre || '';
+      this.iniciales = (this.empresaNombre || 'UC').substring(0, 2).toUpperCase();
     }
     this.cargarDatosEmpresa();
   }
@@ -68,7 +70,9 @@ export class GenerarNotificacionComponent {
     try {
       const res = await fetch('http://localhost:3000/api/notificaciones');
       if (res.ok) {
-        this.notificaciones = await res.json();
+        const todas = await res.json();
+        // Cada empresa solo gestiona (ve y elimina) sus propias notificaciones
+        this.notificaciones = todas.filter((n: any) => n.empresaId === this.empresaId);
         this.notificacionesPublicadas = this.notificaciones.length;
         this.cdr.detectChanges();
       }
@@ -91,8 +95,9 @@ export class GenerarNotificacionComponent {
     setTimeout(async () => {
       if (confirm("¿Eliminar esta notificación?")) {
         try {
-          const res = await fetch(`http://localhost:3000/api/notificaciones/${id}`, { method: 'DELETE' });
+          const res = await fetch(`http://localhost:3000/api/notificaciones/${id}?empresaId=${this.empresaId}`, { method: 'DELETE' });
           if (res.ok) await this.cargarNotificaciones();
+          else { const err = await res.json().catch(() => ({})); alert(err.error || 'No se pudo eliminar la notificación.'); }
         } catch (e) { console.error(e); }
       }
     }, 0);

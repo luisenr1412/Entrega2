@@ -46,9 +46,21 @@ exports.crearNotificacion = (req, res) => {
 };
 
 // 3. DELETE - Eliminar una notificación por ID
+// Una empresa solo puede eliminar sus propias notificaciones: si se envía el
+// empresaId, se verifica que la notificación le pertenezca antes de borrarla.
 exports.eliminarNotificacion = (req, res) => {
     try {
         const { id } = req.params;
+        const { empresaId } = req.query;
+
+        const db = JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
+        const noti = (db.notificaciones || []).find(n => n.id === id);
+        if (!noti) return res.status(404).json({ error: "La notificación no existe" });
+
+        if (empresaId && noti.empresaId !== empresaId) {
+            return res.status(403).json({ error: "No puedes eliminar notificaciones de otra empresa" });
+        }
+
         const eliminado = NotificacionModel.eliminarPorId(id);
         if (!eliminado) return res.status(404).json({ error: "La notificación no existe" });
         res.status(200).json({ mensaje: "Notificación eliminada con éxito" });

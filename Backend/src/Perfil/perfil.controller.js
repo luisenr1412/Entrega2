@@ -120,6 +120,10 @@ const eliminarPerfilEmpresa = (req, res) => {
         if (Array.isArray(db.postulaciones)) {
             db.postulaciones = db.postulaciones.filter(p => !idsVacantes.includes(p.pasantiaId));
         }
+        // También se eliminan las notificaciones publicadas por la empresa
+        if (Array.isArray(db.notificaciones)) {
+            db.notificaciones = db.notificaciones.filter(n => n.empresaId !== id);
+        }
 
         guardarDB(db);
         res.status(200).json({ mensaje: 'Perfil de empresa eliminado con éxito' });

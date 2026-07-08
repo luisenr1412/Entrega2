@@ -5,7 +5,20 @@
 .logo-icon { background: #0548f2; color: white; padding: 10px; border-radius: 8px; font-weight: bold; }
 .logo-area h1 { font-size: 1.2rem; margin: 0; }
 .logo-area span { font-size: 0.85rem; color: #6B7280; }
-.header-actions { display: flex; gap: 15px; }
+.header-actions { display: flex; gap: 15px; align-items: center; }
+.empresa-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #0548f2;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
 .btn-text { background: none; border: none; cursor: pointer; color: #4B5563; font-weight: 500; }
 
 .nav-tabs { display: flex; background: white; margin-top: 20px; border-radius: 8px; padding: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); justify-content: space-around; }

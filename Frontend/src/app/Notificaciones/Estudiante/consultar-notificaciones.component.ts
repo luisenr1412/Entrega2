@@ -17,12 +17,16 @@ export class ConsultarNotificacionesComponent implements OnInit {
   showAvisosModal: boolean = false;
   notificaciones: any[] = [];
   estudianteId = '';
+  iniciales = '';
 
   constructor(private cdr: ChangeDetectorRef, private router: Router) {
     const usuarioGuardado = sessionStorage.getItem('usuario');
     if (usuarioGuardado) {
       const usuario = JSON.parse(usuarioGuardado);
       this.estudianteId = usuario.id || '';
+      const inicialNombre = (usuario.nombre || '').charAt(0);
+      const inicialApellido = (usuario.apellido || '').charAt(0);
+      this.iniciales = (inicialNombre + inicialApellido).toUpperCase() || 'UC';
     }
   }
 
