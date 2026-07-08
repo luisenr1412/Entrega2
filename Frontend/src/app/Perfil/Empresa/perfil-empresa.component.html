@@ -1,0 +1,54 @@
+<div class="profile-card">
+  <div class="profile-header">
+    <div class="profile-avatar">{{ iniciales }}</div>
+    <div class="profile-names">
+      <h2>{{ miPerfil?.nombre }}</h2>
+      <p class="text-muted">{{ miPerfil?.correo }}</p>
+      <p class="text-muted">RIF: {{ miPerfil?.rif }}</p>
+    </div>
+  </div>
+
+  <div class="profile-section">
+    <h3>Información de la Empresa</h3>
+    <div class="info-grid">
+      <div class="info-item">
+        <span class="info-label">Sector</span>
+        <span class="info-value">{{ miPerfil?.sector }}</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Teléfono</span>
+        <span class="info-value">{{ miPerfil?.telefono }}</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Ciudad</span>
+        <span class="info-value">{{ miPerfil?.ciudad }}</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Dirección</span>
+        <span class="info-value">{{ miPerfil?.direccion }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="profile-section">
+    <h3>Persona de Contacto</h3>
+    <div class="info-grid">
+      <div class="info-item">
+        <span class="info-label">Nombre</span>
+        <span class="info-value">{{ miPerfil?.contactoNombre }}</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Cargo</span>
+        <span class="info-value">{{ miPerfil?.contactoCargo }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="profile-danger-zone">
+    <div class="danger-info">
+      <h3>Eliminar perfil</h3>
+      <p>Se eliminará tu empresa junto con sus vacantes y postulaciones. Esta acción es permanente.</p>
+    </div>
+    <button class="btn-danger" (click)="eliminarPerfil()">Eliminar perfil</button>
+  </div>
+</div>

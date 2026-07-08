@@ -1,0 +1,106 @@
+<div class="profile-card">
+  <div class="profile-header">
+    <div class="profile-avatar">{{ userInitials }}</div>
+    <div class="profile-names">
+      <h2>{{ miPerfil?.nombre }} {{ miPerfil?.apellido }}</h2>
+      <p class="text-muted">{{ miPerfil?.correo }}</p>
+      <p class="text-muted">{{ miPerfil?.cedula }}</p>
+    </div>
+
+    <!-- SPRINT 2 - Acciones de perfil -->
+    <div class="profile-actions">
+      <button class="btn-editar-perfil" (click)="abrirModalEditar()">Editar perfil</button>
+      <button class="btn-eliminar-perfil" (click)="eliminarPerfil()">Eliminar perfil</button>
+    </div>
+  </div>
+
+  <div class="profile-section">
+    <h3>Información Académica</h3>
+    <div class="info-grid">
+      <div class="info-item">
+        <span class="info-label">Carrera</span>
+        <span class="info-value">{{ miPerfil?.carrera }}</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Semestre</span>
+        <span class="info-value">{{ miPerfil?.semestre }}</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Sede</span>
+        <span class="info-value">{{ miPerfil?.sede }}</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Teléfono</span>
+        <span class="info-value">{{ miPerfil?.telefono }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="profile-section">
+    <h3>Habilidades</h3>
+    <div class="skills-wrapper">
+      <span class="skill-pill" *ngFor="let skill of miPerfil?.habilidades">{{ skill }}</span>
+      <span class="text-muted" *ngIf="!miPerfil?.habilidades?.length">Aún no has agregado habilidades.</span>
+    </div>
+  </div>
+</div>
+
+<!-- SPRINT 2 - Modal: Editar perfil -->
+<div class="modal-overlay" *ngIf="mostrarModalEditar">
+  <div class="modal-content form-modal">
+    <div class="modal-header">
+      <h2>Editar Perfil</h2>
+      <button class="btn-close" (click)="cerrarModalEditar()">✕</button>
+    </div>
+
+    <div class="edit-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre</label>
+          <input type="text" [(ngModel)]="formEditar.nombre">
+        </div>
+        <div class="form-group">
+          <label>Apellido</label>
+          <input type="text" [(ngModel)]="formEditar.apellido">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Teléfono</label>
+        <input type="text" [(ngModel)]="formEditar.telefono">
+      </div>
+
+      <div class="form-group">
+        <label>Semestre</label>
+        <select [(ngModel)]="formEditar.semestre">
+          <option value="">Selecciona tu semestre</option>
+          <option *ngFor="let s of semestres" [value]="s">{{ s }}</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Habilidades</label>
+        <input type="text" [(ngModel)]="habilidadesTexto" placeholder="Ej: Java, SQL, Angular">
+        <small>Separa cada habilidad con una coma.</small>
+      </div>
+
+      <div class="form-divider"></div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nueva contraseña</label>
+          <input type="password" [(ngModel)]="nuevaPassword" placeholder="Déjalo vacío para no cambiarla">
+        </div>
+        <div class="form-group">
+          <label>Confirmar contraseña</label>
+          <input type="password" [(ngModel)]="confirmarPassword" placeholder="Repite la nueva contraseña">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn-outline" (click)="cerrarModalEditar()">Cancelar</button>
+      <button type="button" class="btn-primary" (click)="guardarPerfil()">Guardar cambios</button>
+    </div>
+  </div>
+</div>

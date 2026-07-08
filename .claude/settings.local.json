@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c \"import pypdf; print\\('pypdf ok'\\)\")",
+      "Bash(python3 -c \"import fitz; print\\('fitz ok'\\)\")",
+      "Bash(python3 -c \"import pdfplumber; print\\('pdfplumber ok'\\)\")",
+      "Bash(pip install *)",
+      "Bash(python3 -c \"import pypdf; print\\('ok'\\)\")",
+      "Bash(python3 -m pip install pypdf --quiet --break-system-packages)",
+      "Bash(brew list *)",
+      "Bash(python3 -m ensurepip --user)",
+      "Bash(python3 -m pip --version)",
+      "Bash(python3 -m pip install --user pypdf --quiet)",
+      "Bash(node -e ' *)",
+      "Bash(npx ng *)",
+      "Bash(pkill -f \"node server.js\")"
+    ]
+  }
+}

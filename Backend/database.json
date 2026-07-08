@@ -1,0 +1,131 @@
+{
+  "empresas": [
+    {
+      "id": "emp_1780164994254",
+      "nombre": "Ovalles",
+      "rif": "1234567",
+      "sector": "Tecnología",
+      "correo": "ovalles@gmail.com",
+      "telefono": "12345678",
+      "direccion": "caracas",
+      "ciudad": "Caracas",
+      "contactoNombre": "Mapo",
+      "contactoCargo": "CEO",
+      "codigoAcceso": "202612345678",
+      "password": "12345678",
+      "ofertasCerradas": 0
+    }
+  ],
+  "pasantias": [
+    {
+      "titulo": "@",
+      "ubicacion": "carcas",
+      "salario": "-50",
+      "duracion": "2 meses",
+      "modalidad": "Presencial",
+      "descripcion": "",
+      "estado": "Activa",
+      "aplicantes": 0,
+      "comentarioPasantia": "",
+      "empresaId": "emp_1780164994254",
+      "id": "pas_6983",
+      "aplicado": true,
+      "empresa": "Ovalles"
+    },
+    {
+      "titulo": "Desarrolador web",
+      "ubicacion": "caracas",
+      "salario": "$100 ",
+      "duracion": "1 mes",
+      "modalidad": "Presencial",
+      "descripcion": "desarrollador",
+      "estado": "Cerrada",
+      "aplicantes": 0,
+      "comentarioPasantia": "",
+      "empresaId": "emp_1780164994254",
+      "id": "pas_137",
+      "aplicado": false,
+      "empresa": "Ovalles"
+    },
+    {
+      "titulo": "Pasante arquitectura de nube",
+      "ubicacion": "Caracas Chacao",
+      "salario": "$1000-$1500",
+      "duracion": "2 meses",
+      "modalidad": "Presencial",
+      "descripcion": "arquitecto",
+      "estado": "Activa",
+      "aplicantes": 0,
+      "comentarioPasantia": "",
+      "empresaId": "emp_1780164994254",
+      "id": "pas_6701",
+      "aplicado": true,
+      "empresa": "Ovalles"
+    }
+  ],
+  "postulaciones": [
+    {
+      "id": "post_282",
+      "pasantiaId": "pas_6701",
+      "pasantia": "Pasante arquitectura de nube",
+      "empresa": "Ovalles",
+      "fecha": "30/5/2026",
+      "estado": "En revisión",
+      "estudianteId": "est_1780165160103",
+      "empresaId": "emp_1780164994254"
+    },
+    {
+      "id": "post_91",
+      "pasantiaId": "pas_6701",
+      "pasantia": "Pasante arquitectura de nube",
+      "empresa": "Ovalles",
+      "fecha": "6/7/2026",
+      "estado": "En revisión",
+      "estudianteId": "est_1783372613620",
+      "empresaId": "emp_1780164994254"
+    },
+    {
+      "id": "post_493",
+      "pasantiaId": "pas_6983",
+      "pasantia": "@",
+      "empresa": "Ovalles",
+      "fecha": "6/7/2026",
+      "estado": "En revisión",
+      "estudianteId": "est_1783372613620",
+      "empresaId": "emp_1780164994254"
+    }
+  ],
+  "notificaciones": [],
+  "estudiantes": [
+    {
+      "id": "est_1780165160103",
+      "nombre": "Juan",
+      "apellido": "Perez",
+      "cedula": "12345678",
+      "telefono": "12345678",
+      "correo": "juan@est.ucab.edu.ve",
+      "carrera": "Ingeniería Informática",
+      "semestre": "8° Semestre",
+      "sede": "Montalbán (Caracas)",
+      "password": "12345678",
+      "habilidades": []
+    },
+    {
+      "id": "est_1783372613620",
+      "nombre": "Luis",
+      "apellido": "Chavero",
+      "cedula": "28660344",
+      "telefono": "04241478316",
+      "correo": "lechavero.24@est.ucab.edu.ve",
+      "carrera": "Ingeniería Informática",
+      "semestre": "6° Semestre",
+      "sede": "Montalbán (Caracas)",
+      "password": "Prueba123",
+      "habilidades": [
+        "Java",
+        "JS",
+        "Python"
+      ]
+    }
+  ]
+}

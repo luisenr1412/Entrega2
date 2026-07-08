@@ -1,0 +1,146 @@
+.dashboard-container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+.header { display: flex; justify-content: space-between; align-items: center; background: white; padding: 15px 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+.logo-area { display: flex; align-items: center; gap: 15px; }
+.logo-icon { background: #0548f2; color: white; padding: 10px; border-radius: 8px; font-weight: bold; }
+.logo-area h1 { font-size: 1.2rem; margin: 0; }
+.logo-area span { font-size: 0.85rem; color: #6B7280; }
+.header-actions { display: flex; gap: 15px; }
+.btn-text { background: none; border: none; cursor: pointer; color: #4B5563; font-weight: 500; }
+
+.nav-tabs { display: flex; background: white; margin-top: 20px; border-radius: 8px; padding: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); justify-content: space-around; }
+.nav-tabs button { flex: 1; padding: 12px; border: none; background: none; cursor: pointer; border-radius: 6px; font-weight: 600; color: #6B7280; transition: 0.3s; }
+.nav-tabs button.active { background: #0548f2; color: white; }
+
+.content { margin-top: 20px; }
+.search-bar { display: flex; gap: 10px; margin-bottom: 20px; }
+.search-bar input { flex: 1; padding: 12px; border: 1px solid #E5E7EB; border-radius: 8px; }
+.btn-filter { padding: 12px 20px; border: 1px solid #E5E7EB; background: white; border-radius: 8px; cursor: pointer; }
+
+.job-card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); margin-bottom: 15px; border: 1px solid #E5E7EB; }
+.job-header { display: flex; justify-content: space-between; align-items: flex-start; }
+.job-info h2 { font-size: 1.2rem; margin-bottom: 5px; }
+.company { color: #0548f2; font-weight: 600; margin-bottom: 10px; font-size: 0.9rem; }
+.job-meta { display: flex; gap: 15px; font-size: 0.85rem; color: #6B7280; margin-bottom: 15px; align-items: center; }
+.badge-modality { background: #E0E7FF; color: #0548f2; padding: 4px 8px; border-radius: 4px; font-weight: 600; }
+.btn-primary { background: #0548f2; color: white; padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+.btn-success { background: #D1FAE5; color: #059669; padding: 10px 20px; border: none; border-radius: 6px; font-weight: bold; }
+.job-desc { font-size: 0.9rem; color: #4B5563; margin-bottom: 15px; }
+.tags { display: flex; gap: 10px; }
+.tag { background: #F3F4F6; color: #374151; padding: 4px 10px; border-radius: 15px; font-size: 0.8rem; }
+/* --- ESTILOS DEL MODAL --- */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.modal-content { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+.avisos-modal { width: 600px; max-width: 90%; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #E5E7EB; padding-bottom: 15px; margin-bottom: 15px; }
+.modal-header h2 { font-size: 1.5rem; margin: 0; display: flex; align-items: center; gap: 10px; }
+.btn-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #6B7280; }
+
+.avisos-filters { display: flex; gap: 10px; margin-bottom: 15px; }
+.btn-filter-pill { padding: 8px 16px; border-radius: 20px; border: none; background: #F3F4F6; color: #4B5563; font-weight: 500; cursor: pointer; }
+.btn-filter-pill.active { background: #0548f2; color: white; }
+
+.avisos-actions { font-size: 0.9rem; margin-bottom: 40px; }
+.text-muted { color: #6B7280; cursor: pointer; }
+.text-danger { color: #DC2626; cursor: pointer; font-weight: 500; }
+.divider { color: #D1D5DB; margin: 0 10px; }
+
+.empty-state { text-align: center; padding: 40px 20px; }
+.empty-icon { font-size: 4rem; color: #D1D5DB; margin-bottom: 15px; }
+.empty-state h3 { font-size: 1.2rem; color: #111827; margin-bottom: 10px; }
+.empty-state p { color: #6B7280; font-size: 0.95rem; }
+
+.modal-footer { margin-top: 40px; border-top: 1px solid #E5E7EB; padding-top: 20px; }
+.full-width { width: 100%; padding: 12px; font-size: 1rem; }
+
+.brand-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-img {
+  width: 56px; /* Ajusta este valor según el ancho de tu imagen */
+  height: 38px; /* Ajusta según el alto proporcional */
+  border-radius: 8px; /* Mantiene las esquinas redondeadas del diseño original */
+  object-fit: contain; /* Asegura que el logo se vea completo sin recortarse ni estirarse */
+}
+
+.brand-text h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 2px 0;
+}
+
+.brand-text p {
+  font-size: 0.85rem;
+  color: #6B7280;
+  margin: 0;
+}
+/* --- LISTA DE NOTIFICACIONES --- */
+.avisos-lista {
+  margin-top: 20px;
+  max-height: 400px; /* Altura máxima para que no crezca infinitamente */
+  overflow-y: auto;  /* Agrega una barra de desplazamiento si hay muchos avisos */
+  padding-right: 5px; /* Pequeño espacio para la barra de scroll */
+}
+
+.aviso-card {
+  border: 1px solid #D1D5DB;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  background: white;
+  transition: box-shadow 0.2s; /* Pequeña animación */
+}
+
+.aviso-card:hover {
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05); /* Efecto al pasar el mouse */
+}
+
+.aviso-title {
+  margin: 0 0 8px 0;
+  color: #111827;
+  font-size: 1.1rem;
+}
+
+.aviso-message {
+  margin: 0 0 10px 0;
+  color: #4B5563;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.aviso-meta {
+  color: #6B7280;
+  font-size: 0.8rem;
+  display: block; /* Asegura que la fecha y empresa se queden en su propia línea */
+}
+
+.badge-closed {
+  background-color: #f3f4f6;
+  color: #6b7280;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid #e5e7eb;
+}
+/* SPRINT 2 - Eliminar notificación (Estudiante) */
+.aviso-card { position: relative; }
+
+.btn-eliminar-aviso {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.btn-eliminar-aviso:hover {
+  opacity: 1;
+}

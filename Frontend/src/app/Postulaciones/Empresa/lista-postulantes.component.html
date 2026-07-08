@@ -1,0 +1,102 @@
+<div class="postulantes-container">
+  <div class="section-header-card">
+    <div class="section-info">
+      <h2>Lista de Postulantes ({{ postulantes.length }})</h2>
+      <p>Estudiantes que se han postulado a tus vacantes</p>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="postulantes.length === 0">
+    <div class="empty-icon">👥</div>
+    <h3>Aún no tienes postulantes</h3>
+    <p>Cuando un estudiante se postule a alguna de tus vacantes, aparecerá aquí.</p>
+  </div>
+
+  <div class="table-responsive" *ngIf="postulantes.length > 0">
+    <table class="postulantes-table">
+      <thead>
+        <tr>
+          <th>POSTULANTE</th>
+          <th>VACANTE</th>
+          <th>FECHA</th>
+          <th>ESTADO</th>
+          <th>ACCIONES</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of postulantes">
+          <td>
+            <strong *ngIf="p.perfil">{{ p.perfil.nombre }} {{ p.perfil.apellido }}</strong>
+            <span *ngIf="!p.perfil" class="text-muted">Estudiante</span>
+          </td>
+          <td>{{ p.pasantia }}</td>
+          <td>{{ p.fecha }}</td>
+          <td>
+            <span class="status-badge">{{ p.estado }}</span>
+          </td>
+          <td>
+            <button class="btn-ver-perfil" (click)="verPerfil(p)" [disabled]="!p.perfil">
+              Ver perfil
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Modal: Ver perfil de postulante -->
+  <div class="modal-overlay" *ngIf="perfilSeleccionado">
+    <div class="modal-content perfil-modal">
+      <div class="modal-header">
+        <h2>Perfil del Postulante</h2>
+        <button class="btn-close" (click)="cerrarPerfil()">✕</button>
+      </div>
+
+      <div class="perfil-body" *ngIf="perfilSeleccionado.perfil as perfil">
+        <div class="perfil-top">
+          <div class="perfil-avatar">
+            {{ (perfil.nombre?.charAt(0) || '') + (perfil.apellido?.charAt(0) || '') }}
+          </div>
+          <div>
+            <h3>{{ perfil.nombre }} {{ perfil.apellido }}</h3>
+            <p class="text-muted">{{ perfil.correo }}</p>
+          </div>
+        </div>
+
+        <div class="perfil-grid">
+          <div class="perfil-item">
+            <span class="perfil-label">Cédula</span>
+            <span class="perfil-value">{{ perfil.cedula }}</span>
+          </div>
+          <div class="perfil-item">
+            <span class="perfil-label">Teléfono</span>
+            <span class="perfil-value">{{ perfil.telefono }}</span>
+          </div>
+          <div class="perfil-item">
+            <span class="perfil-label">Carrera</span>
+            <span class="perfil-value">{{ perfil.carrera }}</span>
+          </div>
+          <div class="perfil-item">
+            <span class="perfil-label">Semestre</span>
+            <span class="perfil-value">{{ perfil.semestre }}</span>
+          </div>
+          <div class="perfil-item">
+            <span class="perfil-label">Sede</span>
+            <span class="perfil-value">{{ perfil.sede }}</span>
+          </div>
+        </div>
+
+        <div class="perfil-skills" *ngIf="perfil.habilidades?.length">
+          <span class="perfil-label">Habilidades</span>
+          <div class="skills-wrapper">
+            <span class="skill-pill" *ngFor="let skill of perfil.habilidades">{{ skill }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-primary full-width" (click)="cerrarPerfil()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>

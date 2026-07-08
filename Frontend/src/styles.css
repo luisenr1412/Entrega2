@@ -1,0 +1,19 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: #F8F9FA;
+  color: #333;
+  /* Aquí aplicamos la restricción de NO responsive */
+  margin: 0 auto; /* Centra el contenido si la pantalla es muy grande */
+  overflow-x: auto; /* Muestra barra de desplazamiento si la pantalla es menor a 1280px */
+}
+
+/* Opcional: Aseguramos que el contenedor principal ocupe todo el alto */
+html, body {
+  height: 100%;
+}
