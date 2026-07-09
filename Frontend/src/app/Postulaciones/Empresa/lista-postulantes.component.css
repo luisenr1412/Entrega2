@@ -175,6 +175,13 @@
   font-size: 24px;
   font-weight: bold;
   text-transform: uppercase;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.perfil-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .perfil-top h3 {
@@ -249,3 +256,24 @@
 .full-width {
   width: 100%;
 }
+
+/* ---- CV en el modal de perfil del postulante ---- */
+.perfil-cv {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.btn-cv-postulante {
+  align-self: flex-start;
+  background-color: #0548f2;
+  color: #ffffff;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.btn-cv-postulante:hover:not(:disabled) { background-color: #0439c9; }
+.btn-cv-postulante:disabled { opacity: 0.6; cursor: not-allowed; }

@@ -17,6 +17,13 @@
   font-size: 15px;
   font-weight: bold;
   text-transform: uppercase;
+  cursor: pointer;
+  overflow: hidden;
+}
+.estudiante-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .btn-text { background: none; border: none; cursor: pointer; color: #4B5563; font-weight: 500; }
 
@@ -156,4 +163,35 @@
 
 .btn-eliminar-aviso:hover {
   opacity: 1;
+}
+
+/* ---- Avatar de empresa en las pasantías ---- */
+.company-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0;
+}
+.company-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #0548f2;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.company-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.company-row .company {
+  margin: 0;
 }

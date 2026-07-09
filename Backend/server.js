@@ -7,7 +7,8 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(cors());
-app.use(express.json());
+// Límite ampliado para permitir fotos de perfil y HEIC enviados como base64
+app.use(express.json({ limit: '30mb' }));
 
 // ==========================================
 // RUTAS POR ÉPICA
@@ -31,7 +32,12 @@ app.get('/api/pasantias', (req, res) => {
         if (err) return res.status(500).json({ error: 'Error leyendo BD' });
         try {
             const db = JSON.parse(data);
-            res.json(db.pasantias || []);
+            // Enriquecer cada pasantía con la foto de perfil de su empresa
+            const pasantias = (db.pasantias || []).map(p => {
+                const emp = (db.empresas || []).find(e => e.id === p.empresaId);
+                return { ...p, empresaFoto: (emp && emp.foto) || '' };
+            });
+            res.json(pasantias);
         } catch (e) {
             res.status(500).json({ error: 'Error de formato' });
         }

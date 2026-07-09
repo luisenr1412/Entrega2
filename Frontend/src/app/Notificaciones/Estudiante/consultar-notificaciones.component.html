@@ -10,7 +10,10 @@
     <div class="header-actions">
       <button class="btn-text" (click)="toggleAvisos()"> Notificaciones</button>
       <button class="btn-text" (click)="cerrarSesion()">Cerrar sesión</button>
-      <div class="estudiante-avatar">{{ iniciales }}</div>
+      <div class="estudiante-avatar" (click)="setTab('perfil')" title="Ir a mi perfil">
+        <img *ngIf="fotoPerfil" [src]="fotoPerfil" alt="Foto de perfil">
+        <span *ngIf="!fotoPerfil">{{ iniciales }}</span>
+      </div>
     </div>
   </header>
 
@@ -26,7 +29,13 @@
         <div class="job-header">
           <div class="job-info">
             <h2>{{ job.titulo }}</h2>
-            <p class="company">{{ job.empresa }}</p>
+            <div class="company-row">
+              <div class="company-avatar">
+                <img *ngIf="job.empresaFoto" [src]="job.empresaFoto" alt="Logo empresa">
+                <span *ngIf="!job.empresaFoto">{{ (job.empresa || 'E').substring(0, 2) }}</span>
+              </div>
+              <p class="company">{{ job.empresa }}</p>
+            </div>
             <div class="job-meta">
               <span>📍 {{ job.ubicacion }}</span>
               <span>💰 {{ job.salario }}</span>

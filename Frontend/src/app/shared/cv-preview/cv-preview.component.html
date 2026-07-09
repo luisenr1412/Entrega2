@@ -1,0 +1,16 @@
+<div class="modal-overlay" (click)="cerrarModal()">
+  <div class="cv-modal" (click)="$event.stopPropagation()">
+    <div class="cv-modal-header">
+      <h2>{{ nombre }}</h2>
+      <div class="cv-modal-acciones">
+        <button class="btn-descargar" (click)="descargar()">⬇ Descargar</button>
+        <button class="btn-close" (click)="cerrarModal()">✕</button>
+      </div>
+    </div>
+
+    <div class="cv-visor">
+      <iframe *ngIf="urlSegura" [src]="urlSegura" title="Vista previa del CV"></iframe>
+      <p *ngIf="!urlSegura" class="cv-error">No se pudo mostrar el CV.</p>
+    </div>
+  </div>
+</div>

@@ -5,6 +5,7 @@ import { VacanteComponent } from '../../Vacantes/vacante';
 // Componentes del Sprint 2
 import { ListaPostulantesComponent } from '../../Postulaciones/Empresa/lista-postulantes.component';
 import { PerfilEmpresaComponent } from '../../Perfil/Empresa/perfil-empresa.component';
+import { PerfilFotoService } from '../../shared/perfil-foto.service';
 
 @Component({
   selector: 'app-generar-notificacion',
@@ -24,15 +25,27 @@ export class GenerarNotificacionComponent {
   empresaId = '';
   empresaNombre = '';
   iniciales = '';
+  fotoPerfil = '';
 
-  constructor(private cdr: ChangeDetectorRef, private router: Router) {
+  constructor(
+    private cdr: ChangeDetectorRef,
+    private router: Router,
+    private perfilFoto: PerfilFotoService
+  ) {
     const usuarioGuardado = sessionStorage.getItem('usuario');
     if (usuarioGuardado) {
       const usuario = JSON.parse(usuarioGuardado);
       this.empresaId = usuario.id || '';
       this.empresaNombre = usuario.nombre || '';
       this.iniciales = (this.empresaNombre || 'UC').substring(0, 2).toUpperCase();
+      this.fotoPerfil = usuario.foto || '';
+      this.perfilFoto.setFoto(this.fotoPerfil);
     }
+    // Mantener el avatar del header sincronizado al cambiar o eliminar la foto
+    this.perfilFoto.foto$.subscribe(foto => {
+      this.fotoPerfil = foto;
+      this.cdr.detectChanges();
+    });
     this.cargarDatosEmpresa();
   }
 

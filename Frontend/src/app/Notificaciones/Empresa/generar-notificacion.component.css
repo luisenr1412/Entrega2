@@ -18,6 +18,13 @@
   font-size: 15px;
   font-weight: bold;
   text-transform: uppercase;
+  cursor: pointer;
+  overflow: hidden;
+}
+.empresa-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .btn-text { background: none; border: none; cursor: pointer; color: #4B5563; font-weight: 500; }
 

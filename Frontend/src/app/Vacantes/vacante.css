@@ -288,3 +288,29 @@
   background: #F3F4F6; 
   color: #6B7280; 
 }
+/* ---- Logo de empresa en la tarjeta de vacante ---- */
+.job-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.empresa-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #0548f2;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.empresa-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

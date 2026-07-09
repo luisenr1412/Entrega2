@@ -2,11 +2,14 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { PerfilFotoService } from '../../shared/perfil-foto.service';
+import { FotoPerfilComponent } from '../../shared/foto-perfil/foto-perfil.component';
+import { CvPreviewComponent } from '../../shared/cv-preview/cv-preview.component';
 
 @Component({
   selector: 'app-perfil-estudiante',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, FotoPerfilComponent, CvPreviewComponent],
   templateUrl: './perfil.html',
   styleUrls: ['./perfil.css']
 })
@@ -26,10 +29,150 @@ export class PerfilComponent implements OnInit {
                '5° Semestre','6° Semestre','7° Semestre','8° Semestre',
                '9° Semestre','10° Semestre'];
 
-  constructor(private cdr: ChangeDetectorRef, private router: Router) {}
+  // Estado del modal de foto de perfil
+  mostrarFotoModal = false;
+
+  // Estado del CV
+  subiendoCv = false;
+  mostrarCvPreview = false;
+
+  constructor(
+    private cdr: ChangeDetectorRef,
+    private router: Router,
+    private perfilFoto: PerfilFotoService
+  ) {}
 
   ngOnInit() {
     this.cargarPerfil();
+  }
+
+  // ==========================================
+  // Foto de perfil
+  // ==========================================
+  abrirFotoModal() {
+    this.mostrarFotoModal = true;
+    this.cdr.detectChanges();
+  }
+
+  cerrarFotoModal() {
+    this.mostrarFotoModal = false;
+    this.cdr.detectChanges();
+  }
+
+  onGuardarFoto(foto: string) {
+    this.persistirFoto(foto);
+  }
+
+  onEliminarFoto() {
+    this.persistirFoto('');
+  }
+
+  // ==========================================
+  // CV (PDF)
+  // ==========================================
+  async subirCv(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const archivo = input.files && input.files[0];
+    input.value = '';
+    if (!archivo) return;
+
+    const esPdf = archivo.type === 'application/pdf' || archivo.name.toLowerCase().endsWith('.pdf');
+    if (!esPdf) {
+      alert('El CV debe estar en formato PDF.');
+      return;
+    }
+
+    const id = this.miPerfil?.id;
+    if (!id) return;
+
+    this.subiendoCv = true;
+    this.cdr.detectChanges();
+    try {
+      const dataUrl = await this.leerComoDataURL(archivo);
+      const res = await fetch(`http://localhost:3000/api/perfil/estudiante/${id}/cv`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ cv: dataUrl, cvNombre: archivo.name })
+      });
+      if (res.ok) {
+        this.miPerfil.cv = dataUrl;
+        this.miPerfil.cvNombre = archivo.name;
+      } else {
+        alert('No se pudo guardar el CV.');
+      }
+    } catch (e) {
+      alert('No se pudo subir el CV.');
+    } finally {
+      this.subiendoCv = false;
+      this.cdr.detectChanges();
+    }
+  }
+
+  async eliminarCv() {
+    const id = this.miPerfil?.id;
+    if (!id) return;
+    if (!confirm('¿Eliminar tu CV?')) return;
+    try {
+      const res = await fetch(`http://localhost:3000/api/perfil/estudiante/${id}/cv`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ cv: '' })
+      });
+      if (res.ok) {
+        this.miPerfil.cv = '';
+        this.miPerfil.cvNombre = '';
+        this.cdr.detectChanges();
+      }
+    } catch (e) {
+      alert('No se pudo eliminar el CV.');
+    }
+  }
+
+  verCv() {
+    this.mostrarCvPreview = true;
+    this.cdr.detectChanges();
+  }
+
+  cerrarCvPreview() {
+    this.mostrarCvPreview = false;
+    this.cdr.detectChanges();
+  }
+
+  private leerComoDataURL(archivo: File): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = () => reject('No se pudo leer el archivo');
+      reader.readAsDataURL(archivo);
+    });
+  }
+
+  private async persistirFoto(foto: string) {
+    const id = this.miPerfil?.id;
+    if (!id) return;
+    try {
+      const res = await fetch(`http://localhost:3000/api/perfil/estudiante/${id}/foto`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ foto })
+      });
+      if (res.ok) {
+        this.miPerfil.foto = foto;
+        // Reflejar en la sesión y en el avatar del header
+        const usuarioGuardado = sessionStorage.getItem('usuario');
+        if (usuarioGuardado) {
+          const usuario = JSON.parse(usuarioGuardado);
+          sessionStorage.setItem('usuario', JSON.stringify({ ...usuario, foto }));
+        }
+        this.perfilFoto.setFoto(foto);
+        this.mostrarFotoModal = false;
+      } else {
+        alert('No se pudo guardar la foto.');
+      }
+    } catch (e) {
+      alert('No se pudo conectar con el servidor.');
+    }
+    this.cdr.detectChanges();
   }
 
   async cargarPerfil() {

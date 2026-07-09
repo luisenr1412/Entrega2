@@ -13,7 +13,21 @@
       "Bash(python3 -m pip install --user pypdf --quiet)",
       "Bash(node -e ' *)",
       "Bash(npx ng *)",
-      "Bash(pkill -f \"node server.js\")"
+      "Bash(pkill -f \"node server.js\")",
+      "Bash(node -e \"const d=require\\('./database.json'\\);console.log\\('postulaciones:',\\(d.postulaciones||[]\\).map\\(p=>\\({est:p.estudianteId,pas:p.pasantiaId}\\)\\)\\);console.log\\('pasantias empresaId:',\\(d.pasantias||[]\\).map\\(p=>\\({id:p.id,emp:p.empresaId}\\)\\)\\);\")",
+      "Bash(npm install *)",
+      "Bash(touch node_modules/.__test_write)",
+      "Bash(rm -f node_modules/.__test_write)",
+      "Bash(node -e \"console.log\\('heic2any', require\\('./node_modules/heic2any/package.json'\\).version\\)\")",
+      "Bash(node -e \"const p=require\\('./package.json'\\); console.log\\('main:',p.main,'| module:',p.module,'| browser:',p.browser\\)\")",
+      "Bash(ls -la dist)",
+      "Bash(node -e \"const p=require\\('./package.json'\\); const fs=require\\('fs'\\); const m=p.main||'index.js'; const c=fs.readFileSync\\(m,'utf8'\\); console.log\\('len',c.length\\); console.log\\(c.slice\\(0,400\\)\\); console.log\\('...'\\); console.log\\(c.slice\\(-600\\)\\);\")",
+      "Bash(touch node_modules/.__t)",
+      "Bash(rm -f node_modules/.__t)",
+      "Bash(npm uninstall *)",
+      "Bash(node --check src/Perfil/perfil.controller.js)",
+      "Bash(node --check server.js)",
+      "Bash(find /Users/luischavero/Downloads /Users/luischavero/Desktop /Users/luischavero/Pictures -maxdepth 2 -iname \"*.heic\" 2>/dev/null | head -10 || echo \"ninguno\")"
     ]
   }
 }

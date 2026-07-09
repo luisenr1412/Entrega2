@@ -1,6 +1,9 @@
 <div class="profile-card">
   <div class="profile-header">
-    <div class="profile-avatar">{{ iniciales }}</div>
+    <div class="profile-avatar" (click)="abrirFotoModal()" title="Cambiar foto de perfil">
+      <img *ngIf="miPerfil?.foto" [src]="miPerfil.foto" alt="Foto de perfil">
+      <span *ngIf="!miPerfil?.foto">{{ iniciales }}</span>
+    </div>
     <div class="profile-names">
       <h2>{{ miPerfil?.nombre }}</h2>
       <p class="text-muted">{{ miPerfil?.correo }}</p>
@@ -52,3 +55,13 @@
     <button class="btn-danger" (click)="eliminarPerfil()">Eliminar perfil</button>
   </div>
 </div>
+
+<!-- Modal: Foto de perfil -->
+<app-foto-perfil
+  *ngIf="mostrarFotoModal"
+  [foto]="miPerfil?.foto || ''"
+  [iniciales]="iniciales"
+  (guardar)="onGuardarFoto($event)"
+  (eliminar)="onEliminarFoto()"
+  (cerrar)="cerrarFotoModal()">
+</app-foto-perfil>

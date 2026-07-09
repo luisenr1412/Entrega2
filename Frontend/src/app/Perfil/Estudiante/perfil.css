@@ -15,17 +15,24 @@
   margin-bottom: 35px; 
 }
 
-.profile-avatar { 
+.profile-avatar {
   width: 100px; /* Avatar más grande */
-  height: 100px; 
-  border-radius: 50%; 
+  height: 100px;
+  border-radius: 50%;
   background-color: #0548f2; /* El morado/azul de la paleta */
-  color: white; 
-  display: flex; 
-  align-items: center; 
-  justify-content: center; 
-  font-size: 36px; 
-  font-weight: bold; 
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: bold;
+  overflow: hidden;
+  cursor: pointer;
+}
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .profile-names h2 { 
@@ -234,3 +241,57 @@
 }
 
 .btn-outline:hover { background-color: #f9fafb; }
+
+/* ---- Sección CV ---- */
+.cv-actual {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background-color: #f9fafb;
+  border: 1px solid #eef0f3;
+  border-radius: 10px;
+  padding: 14px 18px;
+}
+.cv-nombre {
+  font-size: 15px;
+  color: #111827;
+  font-weight: 500;
+  word-break: break-all;
+}
+.cv-botones {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.btn-cv {
+  background-color: #0548f2;
+  color: #ffffff;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+.btn-cv:hover { background-color: #0439c9; }
+.btn-cv-outline {
+  background-color: #ffffff;
+  color: #374151;
+  border: 1px solid #d1d5db;
+}
+.btn-cv-outline:hover { background-color: #f3f4f6; }
+.btn-cv-danger {
+  background-color: #ffffff;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+.btn-cv-danger:hover { background-color: #fef2f2; }
+.cv-hint {
+  color: #6b7280;
+  font-size: 13px;
+  margin: 10px 0 0 0;
+}

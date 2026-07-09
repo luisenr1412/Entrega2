@@ -72,9 +72,10 @@ exports.obtenerPostulantesPorEmpresa = (req, res) => {
 
                 let perfil = null;
                 if (estudiante) {
-                    // Se excluyen la contraseña y campos internos del perfil expuesto
-                    const { password, notificacionesEliminadas, ...datosPublicos } = estudiante;
-                    perfil = datosPublicos;
+                    // Se excluyen contraseña, campos internos y el CV completo (pesado):
+                    // solo se indica si tiene CV; la empresa lo descarga bajo demanda.
+                    const { password, notificacionesEliminadas, cv, ...datosPublicos } = estudiante;
+                    perfil = { ...datosPublicos, tieneCv: !!cv };
                 }
 
                 const vacante = pasantias.find(v => v.id === p.pasantiaId);

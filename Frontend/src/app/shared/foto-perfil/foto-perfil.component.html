@@ -1,0 +1,57 @@
+<div class="modal-overlay" (click)="cerrarModal()">
+  <div class="foto-modal" (click)="$event.stopPropagation()">
+    <div class="foto-modal-header">
+      <h2>Foto del perfil</h2>
+      <button class="btn-close" (click)="cerrarModal()">✕</button>
+    </div>
+
+    <!-- Vista principal -->
+    <div class="foto-vista" *ngIf="modo === 'vista'">
+      <div class="foto-grande">
+        <img *ngIf="foto" [src]="foto" alt="Foto de perfil">
+        <span *ngIf="!foto" class="foto-iniciales">{{ iniciales }}</span>
+      </div>
+
+      <div class="foto-acciones">
+        <button class="foto-accion" (click)="editarActual()" [disabled]="!foto">
+          <span class="icono"></span>
+          <span>Editar</span>
+        </button>
+        <button class="foto-accion" (click)="seleccionarArchivo()">
+          <span class="icono"></span>
+          <span>Actualizar</span>
+        </button>
+        <button class="foto-accion peligro" (click)="eliminarFoto()" [disabled]="!foto">
+          <span class="icono"></span>
+          <span>Eliminar</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Editor de recorte -->
+    <div class="foto-editor" *ngIf="modo === 'editar'">
+      <div class="editor-viewport">
+        <canvas #canvas
+          [width]="V"
+          [height]="V"
+          (pointerdown)="iniciarArrastre($event)"
+          (pointermove)="moverArrastre($event)"
+          (pointerup)="finArrastre($event)"
+          (pointerleave)="finArrastre($event)"></canvas>
+      </div>
+      <p class="editor-ayuda">Arrastra la imagen para reposicionarla</p>
+      <div class="editor-zoom">
+        <span>Zoom</span>
+        <input type="range" min="1" max="3" step="0.01" [(ngModel)]="zoom" (input)="onZoom()">
+      </div>
+      <div class="editor-acciones">
+        <button class="btn-outline" (click)="cancelarEdicion()">Cancelar</button>
+        <button class="btn-primary" (click)="guardarFoto()">Guardar</button>
+      </div>
+    </div>
+
+    <p class="foto-convirtiendo" *ngIf="convirtiendo">Convirtiendo imagen HEIC…</p>
+
+    <input #fileInput type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" (change)="onArchivo($event)" hidden>
+  </div>
+</div>

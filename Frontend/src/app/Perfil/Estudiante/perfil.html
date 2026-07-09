@@ -1,6 +1,9 @@
 <div class="profile-card">
   <div class="profile-header">
-    <div class="profile-avatar">{{ userInitials }}</div>
+    <div class="profile-avatar" (click)="abrirFotoModal()" title="Cambiar foto de perfil">
+      <img *ngIf="miPerfil?.foto" [src]="miPerfil.foto" alt="Foto de perfil">
+      <span *ngIf="!miPerfil?.foto">{{ userInitials }}</span>
+    </div>
     <div class="profile-names">
       <h2>{{ miPerfil?.nombre }} {{ miPerfil?.apellido }}</h2>
       <p class="text-muted">{{ miPerfil?.correo }}</p>
@@ -42,6 +45,32 @@
       <span class="skill-pill" *ngFor="let skill of miPerfil?.habilidades">{{ skill }}</span>
       <span class="text-muted" *ngIf="!miPerfil?.habilidades?.length">Aún no has agregado habilidades.</span>
     </div>
+  </div>
+
+  <div class="profile-section">
+    <h3>Currículum (CV)</h3>
+
+    <div class="cv-actual" *ngIf="miPerfil?.cv">
+      <span class="cv-nombre"> {{ miPerfil?.cvNombre || 'cv.pdf' }}</span>
+      <div class="cv-botones">
+        <button class="btn-cv" (click)="verCv()">Ver CV</button>
+        <label class="btn-cv btn-cv-outline">
+          Reemplazar
+          <input type="file" accept="application/pdf" (change)="subirCv($event)" hidden>
+        </label>
+        <button class="btn-cv btn-cv-danger" (click)="eliminarCv()">Eliminar</button>
+      </div>
+    </div>
+
+    <div class="cv-vacio" *ngIf="!miPerfil?.cv && !subiendoCv">
+      <label class="btn-cv">
+         Subir CV (PDF)
+        <input type="file" accept="application/pdf" (change)="subirCv($event)" hidden>
+      </label>
+      <p class="cv-hint">Sube tu currículum en formato PDF para que las empresas puedan verlo.</p>
+    </div>
+
+    <p class="cv-hint" *ngIf="subiendoCv">Subiendo CV…</p>
   </div>
 </div>
 
@@ -104,3 +133,21 @@
     </div>
   </div>
 </div>
+
+<!-- Modal: Foto de perfil -->
+<app-foto-perfil
+  *ngIf="mostrarFotoModal"
+  [foto]="miPerfil?.foto || ''"
+  [iniciales]="userInitials"
+  (guardar)="onGuardarFoto($event)"
+  (eliminar)="onEliminarFoto()"
+  (cerrar)="cerrarFotoModal()">
+</app-foto-perfil>
+
+<!-- Modal: Vista previa del CV -->
+<app-cv-preview
+  *ngIf="mostrarCvPreview && miPerfil?.cv"
+  [cv]="miPerfil.cv"
+  [nombre]="miPerfil?.cvNombre || 'cv.pdf'"
+  (cerrar)="cerrarCvPreview()">
+</app-cv-preview>

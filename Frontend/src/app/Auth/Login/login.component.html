@@ -20,6 +20,7 @@
       <input
         type="email"
         #correoInput
+        (keyup.enter)="iniciarSesion(correoInput.value, passwordInput.value)"
         [placeholder]="tipoUsuario === 'estudiante' ? 'correo@ucab.edu.ve' : 'contacto@empresa.com'">
     </div>
 
@@ -29,6 +30,7 @@
         <input
           [type]="mostrarPassword ? 'text' : 'password'"
           #passwordInput
+          (keyup.enter)="iniciarSesion(correoInput.value, passwordInput.value)"
           placeholder="Ingresa tu contraseña">
         <button class="toggle-password" (click)="togglePassword()">
           {{ mostrarPassword ? '' : '' }}
@@ -36,7 +38,9 @@
       </div>
     </div>
 
-    <p class="forgot-password">¿Olvidaste tu contraseña?</p>
+    <p class="forgot-password" *ngIf="tipoUsuario === 'estudiante'" (click)="abrirRecuperar()">
+      ¿Olvidaste tu contraseña?
+    </p>
 
     <div class="error-msg" *ngIf="errorMensaje">{{ errorMensaje }}</div>
 
@@ -55,4 +59,51 @@
   </div>
 
   <p class="footer-text">Universidad Católica Andrés Bello – UCAB</p>
+
+  <!-- Modal: Recuperar contraseña (solo estudiantes) -->
+  <div class="modal-overlay" *ngIf="mostrarRecuperar">
+    <div class="modal-content recuperar-modal">
+      <div class="modal-header">
+        <h2>Recuperar contraseña</h2>
+        <button class="btn-close" (click)="cerrarRecuperar()">✕</button>
+      </div>
+
+      <ng-container *ngIf="!passwordGenerada">
+        <p class="recuperar-info">Ingresa tu cédula y tu correo institucional para restablecer tu contraseña.</p>
+
+        <div class="form-group">
+          <label>Número de cédula</label>
+          <input
+            type="text"
+            [(ngModel)]="recuperarCedula"
+            (keyup.enter)="recuperarPassword()"
+            placeholder="Ej: 12345678">
+        </div>
+
+        <div class="form-group">
+          <label>Correo institucional</label>
+          <input
+            type="email"
+            [(ngModel)]="recuperarCorreo"
+            (keyup.enter)="recuperarPassword()"
+            placeholder="correo@est.ucab.edu.ve">
+        </div>
+
+        <div class="error-msg" *ngIf="recuperarError">{{ recuperarError }}</div>
+
+        <button class="btn-login" (click)="recuperarPassword()">
+          Recuperar contraseña
+        </button>
+      </ng-container>
+
+      <ng-container *ngIf="passwordGenerada">
+        <p class="recuperar-info">Tu nueva contraseña generada es:</p>
+        <div class="password-generada">{{ passwordGenerada }}</div>
+        <small class="recuperar-hint">
+          Guárdala y úsala para iniciar sesión. Podrás cambiarla luego desde tu perfil.
+        </small>
+        <button class="btn-login" (click)="cerrarRecuperar()">Entendido</button>
+      </ng-container>
+    </div>
+  </div>
 </div>

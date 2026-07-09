@@ -1,11 +1,12 @@
 import { Component, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css']
 })
@@ -13,6 +14,13 @@ export class LoginComponent {
   tipoUsuario: 'estudiante' | 'empresa' = 'estudiante';
   mostrarPassword = false;
   errorMensaje = '';
+
+  // Estado del modal de recuperación de contraseña (solo estudiantes)
+  mostrarRecuperar = false;
+  recuperarCedula = '';
+  recuperarCorreo = '';
+  recuperarError = '';
+  passwordGenerada = '';
 
   constructor(private router: Router, private cdr: ChangeDetectorRef) {}
 
@@ -59,6 +67,49 @@ export class LoginComponent {
       }
     } catch (error) {
       this.errorMensaje = 'No se pudo conectar con el servidor.';
+      this.cdr.detectChanges();
+    }
+  }
+
+  // ==========================================
+  // Recuperación de contraseña (solo estudiantes)
+  // ==========================================
+  abrirRecuperar() {
+    this.mostrarRecuperar = true;
+    this.recuperarCedula = '';
+    this.recuperarCorreo = '';
+    this.recuperarError = '';
+    this.passwordGenerada = '';
+    this.cdr.detectChanges();
+  }
+
+  cerrarRecuperar() {
+    this.mostrarRecuperar = false;
+    this.cdr.detectChanges();
+  }
+
+  async recuperarPassword() {
+    this.recuperarError = '';
+    if (!this.recuperarCedula || !this.recuperarCorreo) {
+      this.recuperarError = 'Ingresa tu número de cédula y tu correo.';
+      this.cdr.detectChanges();
+      return;
+    }
+    try {
+      const res = await fetch('http://localhost:3000/api/auth/recuperar-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ cedula: this.recuperarCedula, correo: this.recuperarCorreo })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        this.passwordGenerada = data.password;
+      } else {
+        this.recuperarError = data.error || 'No se pudo recuperar la contraseña.';
+      }
+      this.cdr.detectChanges();
+    } catch (error) {
+      this.recuperarError = 'No se pudo conectar con el servidor.';
       this.cdr.detectChanges();
     }
   }

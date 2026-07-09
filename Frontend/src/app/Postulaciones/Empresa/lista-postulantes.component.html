@@ -55,7 +55,8 @@
       <div class="perfil-body" *ngIf="perfilSeleccionado.perfil as perfil">
         <div class="perfil-top">
           <div class="perfil-avatar">
-            {{ (perfil.nombre?.charAt(0) || '') + (perfil.apellido?.charAt(0) || '') }}
+            <img *ngIf="perfil.foto" [src]="perfil.foto" alt="Foto del postulante">
+            <span *ngIf="!perfil.foto">{{ (perfil.nombre?.charAt(0) || '') + (perfil.apellido?.charAt(0) || '') }}</span>
           </div>
           <div>
             <h3>{{ perfil.nombre }} {{ perfil.apellido }}</h3>
@@ -92,6 +93,14 @@
             <span class="skill-pill" *ngFor="let skill of perfil.habilidades">{{ skill }}</span>
           </div>
         </div>
+
+        <div class="perfil-cv">
+          <span class="perfil-label">Currículum (CV)</span>
+          <button class="btn-cv-postulante" *ngIf="perfil.tieneCv" (click)="verCv(perfilSeleccionado)" [disabled]="cargandoCv">
+             {{ cargandoCv ? 'Cargando…' : 'Ver CV' }}
+          </button>
+          <span class="perfil-value text-muted" *ngIf="!perfil.tieneCv">Este postulante no ha subido su CV.</span>
+        </div>
       </div>
 
       <div class="modal-footer">
@@ -99,4 +108,12 @@
       </div>
     </div>
   </div>
+
+  <!-- Modal: Vista previa del CV -->
+  <app-cv-preview
+    *ngIf="mostrarCvPreview && cvData"
+    [cv]="cvData"
+    [nombre]="cvNombre"
+    (cerrar)="cerrarCvPreview()">
+  </app-cv-preview>
 </div>

@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { PostulacionesComponent } from '../../Postulaciones/postulaciones';
 import { PerfilComponent } from '../../Perfil/Estudiante/perfil';
+import { PerfilFotoService } from '../../shared/perfil-foto.service';
 
 @Component({
   selector: 'app-consultar-notificaciones',
@@ -18,8 +19,13 @@ export class ConsultarNotificacionesComponent implements OnInit {
   notificaciones: any[] = [];
   estudianteId = '';
   iniciales = '';
+  fotoPerfil = '';
 
-  constructor(private cdr: ChangeDetectorRef, private router: Router) {
+  constructor(
+    private cdr: ChangeDetectorRef,
+    private router: Router,
+    private perfilFoto: PerfilFotoService
+  ) {
     const usuarioGuardado = sessionStorage.getItem('usuario');
     if (usuarioGuardado) {
       const usuario = JSON.parse(usuarioGuardado);
@@ -27,7 +33,14 @@ export class ConsultarNotificacionesComponent implements OnInit {
       const inicialNombre = (usuario.nombre || '').charAt(0);
       const inicialApellido = (usuario.apellido || '').charAt(0);
       this.iniciales = (inicialNombre + inicialApellido).toUpperCase() || 'UC';
+      this.fotoPerfil = usuario.foto || '';
+      this.perfilFoto.setFoto(this.fotoPerfil);
     }
+    // Mantener el avatar del header sincronizado al cambiar o eliminar la foto
+    this.perfilFoto.foto$.subscribe(foto => {
+      this.fotoPerfil = foto;
+      this.cdr.detectChanges();
+    });
   }
 
   ngOnInit() {

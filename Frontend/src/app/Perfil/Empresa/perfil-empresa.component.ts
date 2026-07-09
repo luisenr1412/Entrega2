@@ -1,6 +1,8 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { PerfilFotoService } from '../../shared/perfil-foto.service';
+import { FotoPerfilComponent } from '../../shared/foto-perfil/foto-perfil.component';
 
 // ==========================================
 // SPRINT 2 - ÉPICA: GESTIONAR PERFIL (Empresa)
@@ -9,7 +11,7 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-perfil-empresa',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FotoPerfilComponent],
   templateUrl: './perfil-empresa.component.html',
   styleUrls: ['./perfil-empresa.component.css']
 })
@@ -17,13 +19,65 @@ export class PerfilEmpresaComponent implements OnInit {
   empresaId = '';
   miPerfil: any = {};
   iniciales = '';
+  mostrarFotoModal = false;
 
-  constructor(private cdr: ChangeDetectorRef, private router: Router) {
+  constructor(
+    private cdr: ChangeDetectorRef,
+    private router: Router,
+    private perfilFoto: PerfilFotoService
+  ) {
     const usuarioGuardado = sessionStorage.getItem('usuario');
     if (usuarioGuardado) {
       const usuario = JSON.parse(usuarioGuardado);
       this.empresaId = usuario.id || '';
     }
+  }
+
+  // ==========================================
+  // Foto de perfil de la empresa
+  // ==========================================
+  abrirFotoModal() {
+    this.mostrarFotoModal = true;
+    this.cdr.detectChanges();
+  }
+
+  cerrarFotoModal() {
+    this.mostrarFotoModal = false;
+    this.cdr.detectChanges();
+  }
+
+  onGuardarFoto(foto: string) {
+    this.persistirFoto(foto);
+  }
+
+  onEliminarFoto() {
+    this.persistirFoto('');
+  }
+
+  private async persistirFoto(foto: string) {
+    if (!this.empresaId) return;
+    try {
+      const res = await fetch(`http://localhost:3000/api/perfil/empresa/${this.empresaId}/foto`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ foto })
+      });
+      if (res.ok) {
+        this.miPerfil.foto = foto;
+        const usuarioGuardado = sessionStorage.getItem('usuario');
+        if (usuarioGuardado) {
+          const usuario = JSON.parse(usuarioGuardado);
+          sessionStorage.setItem('usuario', JSON.stringify({ ...usuario, foto }));
+        }
+        this.perfilFoto.setFoto(foto);
+        this.mostrarFotoModal = false;
+      } else {
+        alert('No se pudo guardar la foto.');
+      }
+    } catch (e) {
+      alert('No se pudo conectar con el servidor.');
+    }
+    this.cdr.detectChanges();
   }
 
   ngOnInit() {

@@ -11,7 +11,11 @@ const obtenerVacantesPorEmpresa = (req, res) => {
         if (err) return res.status(500).json({ error: 'Error al leer la base de datos' });
         try {
             const db = JSON.parse(data);
-            const vacantesEmpresa = db.pasantias.filter(v => v.empresaId === empresaId);
+            const empresa = (db.empresas || []).find(e => e.id === empresaId);
+            const empresaFoto = (empresa && empresa.foto) || '';
+            const vacantesEmpresa = db.pasantias
+                .filter(v => v.empresaId === empresaId)
+                .map(v => ({ ...v, empresaFoto }));
             res.status(200).json(vacantesEmpresa);
         } catch (e) {
             res.status(500).json({ error: 'Error en el formato de los datos' });

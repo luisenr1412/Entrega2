@@ -8,7 +8,10 @@
       </div>
     </div>
     <div class="header-actions">
-      <div class="empresa-avatar" [title]="empresaNombre">{{ iniciales }}</div>
+      <div class="empresa-avatar" (click)="setTab('perfil')" [title]="empresaNombre">
+        <img *ngIf="fotoPerfil" [src]="fotoPerfil" alt="Foto de perfil">
+        <span *ngIf="!fotoPerfil">{{ iniciales }}</span>
+      </div>
       <button class="btn-text" (click)="cerrarSesion()">Cerrar sesión</button>
     </div>
   </header>

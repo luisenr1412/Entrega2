@@ -6,6 +6,16 @@ const dbPath = path.join(__dirname, '../../database.json');
 const leerDB = () => JSON.parse(fs.readFileSync(dbPath, 'utf-8'));
 const guardarDB = (db) => fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
 
+// Genera una contraseña aleatoria de 8 caracteres (sin caracteres ambiguos)
+const generarPasswordAleatoria = () => {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+    let pass = '';
+    for (let i = 0; i < 8; i++) {
+        pass += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return pass;
+};
+
 // POST /api/auth/login
 exports.login = (req, res) => {
     const { correo, password, tipo } = req.body;
@@ -39,6 +49,33 @@ exports.login = (req, res) => {
     }
 
     return res.status(400).json({ error: 'Tipo de usuario inválido.' });
+};
+
+// POST /api/auth/recuperar-password  (solo estudiantes)
+// Recibe la cédula (y opcionalmente el correo). Si coincide con un estudiante
+// registrado, genera una contraseña aleatoria, la guarda y la devuelve.
+exports.recuperarPassword = (req, res) => {
+    const { cedula, correo } = req.body;
+
+    if (!cedula || !correo) {
+        return res.status(400).json({ error: 'Debes ingresar tu número de cédula y tu correo.' });
+    }
+
+    const db = leerDB();
+    // La cédula y el correo deben pertenecer al mismo estudiante
+    const estudiante = (db.estudiantes || []).find(
+        e => e.cedula === cedula && e.correo === correo
+    );
+
+    if (!estudiante) {
+        return res.status(404).json({ error: 'La cédula y el correo no coinciden con ningún estudiante registrado.' });
+    }
+
+    const nuevaPassword = generarPasswordAleatoria();
+    estudiante.password = nuevaPassword;
+    guardarDB(db);
+
+    return res.status(200).json({ password: nuevaPassword });
 };
 
 // POST /api/auth/registro/estudiante

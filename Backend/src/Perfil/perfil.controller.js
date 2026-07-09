@@ -1,5 +1,7 @@
 const fs = require('fs');
 const path = require('path');
+const sharp = require('sharp');
+const heicConvert = require('heic-convert');
 const PerfilModel = require('./perfil.model');
 
 const dbPath = path.join(__dirname, '../../database.json');
@@ -132,10 +134,129 @@ const eliminarPerfilEmpresa = (req, res) => {
     }
 };
 
+// PUT /api/perfil/estudiante/:id/cv -> Guardar/actualizar/eliminar el CV (PDF)
+const actualizarCvEstudiante = (req, res) => {
+    try {
+        const { id } = req.params;
+        const { cv, cvNombre } = req.body;
+        const db = leerDB();
+
+        const estudiante = (db.estudiantes || []).find(e => e.id === id);
+        if (!estudiante) {
+            return res.status(404).json({ error: 'Estudiante no encontrado' });
+        }
+
+        estudiante.cv = cv || '';
+        estudiante.cvNombre = cv ? (cvNombre || 'cv.pdf') : '';
+        guardarDB(db);
+
+        res.status(200).json({ mensaje: 'CV actualizado', cvNombre: estudiante.cvNombre });
+    } catch (error) {
+        res.status(500).json({ error: 'Error al actualizar el CV' });
+    }
+};
+
+// GET /api/perfil/estudiante/:id/cv -> Obtener el CV bajo demanda (para la empresa)
+const obtenerCvEstudiante = (req, res) => {
+    try {
+        const { id } = req.params;
+        const db = leerDB();
+
+        const estudiante = (db.estudiantes || []).find(e => e.id === id);
+        if (!estudiante) {
+            return res.status(404).json({ error: 'Estudiante no encontrado' });
+        }
+
+        res.status(200).json({ cv: estudiante.cv || '', cvNombre: estudiante.cvNombre || '' });
+    } catch (error) {
+        res.status(500).json({ error: 'Error al obtener el CV' });
+    }
+};
+
+// PUT /api/perfil/estudiante/:id/foto -> Guardar/actualizar la foto de perfil
+const actualizarFotoEstudiante = (req, res) => {
+    try {
+        const { id } = req.params;
+        const { foto } = req.body;
+        const db = leerDB();
+
+        const estudiante = (db.estudiantes || []).find(e => e.id === id);
+        if (!estudiante) {
+            return res.status(404).json({ error: 'Estudiante no encontrado' });
+        }
+
+        estudiante.foto = foto || '';
+        guardarDB(db);
+
+        const { password, ...perfilSinPassword } = estudiante;
+        res.status(200).json({ mensaje: 'Foto de perfil actualizada', perfil: perfilSinPassword });
+    } catch (error) {
+        res.status(500).json({ error: 'Error al actualizar la foto de perfil' });
+    }
+};
+
+// PUT /api/perfil/empresa/:id/foto -> Guardar/actualizar la foto de perfil
+const actualizarFotoEmpresa = (req, res) => {
+    try {
+        const { id } = req.params;
+        const { foto } = req.body;
+        const db = leerDB();
+
+        const empresa = (db.empresas || []).find(e => e.id === id);
+        if (!empresa) {
+            return res.status(404).json({ error: 'Empresa no encontrada' });
+        }
+
+        empresa.foto = foto || '';
+        guardarDB(db);
+
+        const { password, ...empresaSinPassword } = empresa;
+        res.status(200).json({ mensaje: 'Foto de perfil actualizada', perfil: empresaSinPassword });
+    } catch (error) {
+        res.status(500).json({ error: 'Error al actualizar la foto de perfil' });
+    }
+};
+
+// POST /api/perfil/convertir-heic -> Convierte una imagen HEIC/HEIF a JPEG
+// Los navegadores no decodifican HEIC (formato del iPhone); aquí se usa
+// libvips/libheif nativo (sharp) que sí soporta los HEIC modernos.
+const convertirHeic = async (req, res) => {
+    try {
+        const { data } = req.body;
+        if (!data) {
+            return res.status(400).json({ error: 'No se recibió la imagen.' });
+        }
+        // Acepta base64 puro o data URL (data:image/heic;base64,...)
+        const base64 = data.includes(',') ? data.split(',')[1] : data;
+        const buffer = Buffer.from(base64, 'base64');
+
+        // heic-convert (libheif-js) decodifica los HEIC en mosaico del iPhone
+        const jpegBuffer = await heicConvert({ buffer, format: 'JPEG', quality: 0.9 });
+
+        // sharp reduce la resolución para no enviar una imagen enorme al navegador
+        const reducido = await sharp(jpegBuffer)
+            .rotate()
+            .resize({ width: 1200, height: 1200, fit: 'inside', withoutEnlargement: true })
+            .jpeg({ quality: 88 })
+            .toBuffer();
+
+        const dataUrl = 'data:image/jpeg;base64,' + reducido.toString('base64');
+        res.status(200).json({ foto: dataUrl });
+    } catch (error) {
+        console.error('Error convirtiendo HEIC:', error);
+        res.status(500).json({ error: 'No se pudo convertir la imagen HEIC.' });
+    }
+};
+
 module.exports = {
     obtenerPerfil,
     editarPerfilEstudiante,
     eliminarPerfilEstudiante,
     obtenerPerfilEmpresa,
-    eliminarPerfilEmpresa
+    eliminarPerfilEmpresa,
+    actualizarFotoEstudiante,
+    actualizarFotoEmpresa,
+    actualizarCvEstudiante,
+    obtenerCvEstudiante,
+    convertirHeic
 };

@@ -6,7 +6,13 @@
       <div class="job-card-figma" *ngFor="let v of vacantes">
         
         <div class="job-top-row">
-          <h2 class="job-title">{{ v.titulo }}</h2>
+          <div class="job-title-wrap">
+            <div class="empresa-logo">
+              <img *ngIf="v.empresaFoto" [src]="v.empresaFoto" alt="Logo empresa">
+              <span *ngIf="!v.empresaFoto">{{ (v.empresa || 'E').substring(0, 2) }}</span>
+            </div>
+            <h2 class="job-title">{{ v.titulo }}</h2>
+          </div>
           <div class="job-actions">
             <span class="badge-status" [ngClass]="v.estado?.toLowerCase() || 'activa'">
               {{ v.estado || 'Activa' }}
